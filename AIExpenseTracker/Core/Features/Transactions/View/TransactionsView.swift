@@ -10,6 +10,7 @@ import SwiftUI
 struct TransactionsView: View {
     @State private var transactions: [AITransaction] = []
     @State private var showingAdd = false
+    @State private var editMode: EditMode = .inactive
     
     var body: some View {
         NavigationStack {
@@ -30,13 +31,15 @@ struct TransactionsView: View {
                         ForEach(transactions) { trans in
                             TransactionRowView(trans: trans)
                         }
+                        // 配置刪除處理 action
+                        .onDelete(perform: deleteTransactions)
                     }
                 }
             }
             .navigationTitle("Transactions")
-            .sheet(isPresented: $showingAdd, content: {
-                Text("Add transaction here...")
-            })
+            .sheet(isPresented: $showingAdd) {
+                AddTransactionSheet()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     EditButton()
@@ -50,6 +53,9 @@ struct TransactionsView: View {
                     }
                 }
             }
+            // ⭐️ 設置 view 的 EditMode
+            .environment(\.editMode, $editMode)
+            
             .onAppear {
                 loadMocks()
             }
@@ -58,6 +64,12 @@ struct TransactionsView: View {
 }
 
 private extension TransactionsView {
+    func deleteTransactions(at offsets: IndexSet) {
+        for index in offsets {
+            transactions.remove(at: index)
+        }
+    }
+    
     func loadMocks() {
         self.transactions = AITransaction.mocks
     }
