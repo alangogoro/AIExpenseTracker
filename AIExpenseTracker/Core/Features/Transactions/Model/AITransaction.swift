@@ -7,8 +7,10 @@
 
 import Foundation
 import SwiftUI
+import SwiftData
 
-struct AITransaction: Identifiable {
+@Model
+class AITransaction: Identifiable {
     var id: UUID
     var amount: Double
     var date: Date
@@ -60,6 +62,22 @@ struct AITransaction: Identifiable {
             case .other: return ("ellipsis.circle.fill", .gray)
             }
         }
+    }
+    
+    init(id: UUID,
+         amount: Double,
+         date: Date,
+         merchant: String,
+         category: Category,
+         isSubscription: Bool,
+         notes: String? = nil) {
+        self.id = id
+        self.amount = amount
+        self.date = date
+        self.merchant = merchant
+        self.category = category
+        self.isSubscription = isSubscription
+        self.notes = notes
     }
     
     static var mocks: [AITransaction] {

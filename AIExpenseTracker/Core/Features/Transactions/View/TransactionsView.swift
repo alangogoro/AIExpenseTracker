@@ -6,9 +6,19 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TransactionsView: View {
-    @State private var transactions: [AITransaction] = []
+    // ⭐️ SwiftData - ModelContext
+    @Environment(\.modelContext) private var context
+    // SwiftData - Query
+    // 從 Container 請求查詢出 `AITransaction` 資料
+    @Query(
+        FetchDescriptor<AITransaction>(
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
+        )
+    ) private var transactions: [AITransaction]
+    
     @State private var showingAdd = false
     @State private var editMode: EditMode = .inactive
     
@@ -66,12 +76,17 @@ struct TransactionsView: View {
 private extension TransactionsView {
     func deleteTransactions(at offsets: IndexSet) {
         for index in offsets {
-            transactions.remove(at: index)
+            let trans = transactions[index]
+            context.delete(trans)
         }
     }
     
     func loadMocks() {
-        self.transactions = AITransaction.mocks
+        let transactions = AITransaction.mocks
+        
+        for trans in transactions {
+            context.insert(trans)
+        }
     }
 }
 
