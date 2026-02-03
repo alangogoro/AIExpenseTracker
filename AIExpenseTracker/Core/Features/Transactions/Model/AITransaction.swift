@@ -1,5 +1,5 @@
 //
-//  AITranction.swift
+//  AITransaction.swift
 //  AIExpenseTracker
 //
 //  Created by usr on 2026/2/1.
