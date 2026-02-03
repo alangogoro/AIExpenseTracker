@@ -70,8 +70,7 @@ private extension AddTransactionSheet {
     func saveTransaction() {
         guard let amount = Double(amountString), amount >= 0 else { return }
         
-        let trans = AITransaction(id: UUID(),
-                                  amount: amount,
+        let trans = AITransaction(amount: amount,
                                   date: date,
                                   merchant: merchant,
                                   category: category,

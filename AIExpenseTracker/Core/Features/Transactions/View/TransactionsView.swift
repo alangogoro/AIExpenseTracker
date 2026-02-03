@@ -66,9 +66,9 @@ struct TransactionsView: View {
             // ⭐️ 設置 view 的 EditMode
             .environment(\.editMode, $editMode)
             
-            .onAppear {
+            /*.onAppear {
                 loadMocks()
-            }
+            }*/
         }
     }
 }

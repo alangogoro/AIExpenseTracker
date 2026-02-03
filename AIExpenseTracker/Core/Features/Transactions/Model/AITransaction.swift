@@ -10,7 +10,7 @@ import SwiftUI
 import SwiftData
 
 @Model
-class AITransaction: Identifiable {
+final class AITransaction: Identifiable {
     var id: UUID
     var amount: Double
     var date: Date
@@ -64,7 +64,7 @@ class AITransaction: Identifiable {
         }
     }
     
-    init(id: UUID,
+    init(id: UUID = UUID(),
          amount: Double,
          date: Date,
          merchant: String,

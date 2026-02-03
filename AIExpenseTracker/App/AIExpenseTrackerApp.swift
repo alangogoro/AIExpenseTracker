@@ -13,18 +13,18 @@ struct AIExpenseTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .modelContainer(sharedModelContainer)
         }
+        .modelContainer(sharedModelContainer)
     }
     
     // ⭐️ SwiftData - ModelContainer
     private var sharedModelContainer: ModelContainer = {
         // 定義 Container 內的資料類型
         let schema = Schema([AITransaction.self])
-        let config = ModelConfiguration(schema: schema)
+        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         
         do {
-            return try ModelContainer(for: schema, configurations: config)
+            return try ModelContainer(for: schema, configurations: [config])
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }
